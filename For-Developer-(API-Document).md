@@ -1,0 +1,36 @@
+Since the 2.0 update, an API has been created for the Detail Armor Bar.
+This API provides custom armor bars for custom armor.
+
+## Usage
+### Register Custom Armor Bar
+Use `DetailArmorBarAPI.customArmorBarBuilder().armor(...ArmorItem).render([Render Option]).register()` to register your armor.
+### Register Item Bar
+Use `DetailArmorBarAPI.customArmorBarBuilder().item(Item).render([Render Option]).register()` to register your armor.
+### Render Option
+Render options are based on Function.
+
+Therefore, a conditional expression can be given according to the situation. For this, an ItemStack is provided, and this ItemStack represents the item equipped by the player.
+
+The texture of the armor bar is `9px x 9px` in size.
+
+```java
+new ArmorBarRenderManager(texture, textureWidth, textureHeight, TextureOffset(offsetX, offsetY), TextureOffset(halfOffsetX, halfOffsetY), 
+     TextureOffset(outlineOffsetX, outlineOffsetY), TextureOffset(halfOutlineOffsetX, halfOutlineOffsetY))
+```
+```java
+new ItemBarRenderManager(texture, textureWidth, textureHeight, TextureOffset(offsetX, offsetY), TextureOffset(outlineOffsetX, outlineOffsetY), true, Color.WHITE)
+```
+
+## Example
+### Code base
+```java
+@Override
+public void onInitializeClient() {
+    Identifier texture = new Identifier(MOD_ID, "textures/armor_bar.png")
+    DetailArmorBarAPI.customItemBarBuilder().item(Items.CREEPER_HEAD)
+            .render((ItemStack itemStack) -> new ItemBarRenderManager(texture, 128, 128, new TextureOffset(63, 0), new TextureOffset(72, 0), true, Color.WHITE))
+            .register();
+}
+```
+### Result
+![](https://i.imgur.com/g5Tpagl.png)
