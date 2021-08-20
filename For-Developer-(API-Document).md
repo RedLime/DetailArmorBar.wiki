@@ -14,16 +14,16 @@ Therefore, a conditional expression can be given according to the situation. For
 The texture of the armor bar is `9px x 9px` in size.
 
 ```java
-new ArmorBarRenderManager(texture, textureWidth, textureHeight, TextureOffset(offsetX, offsetY), TextureOffset(halfOffsetX, halfOffsetY), 
-     TextureOffset(outlineOffsetX, outlineOffsetY), TextureOffset(halfOutlineOffsetX, halfOutlineOffsetY))
+new ArmorBarRenderManager(texture, textureWidth, textureHeight, new TextureOffset(offsetX, offsetY), new TextureOffset(halfOffsetX, halfOffsetY), new TextureOffset(outlineOffsetX, outlineOffsetY), new TextureOffset(halfOutlineOffsetX, halfOutlineOffsetY));
 ```
 ```java
-new ItemBarRenderManager(texture, textureWidth, textureHeight, TextureOffset(offsetX, offsetY), TextureOffset(outlineOffsetX, outlineOffsetY), true, Color.WHITE)
+new ItemBarRenderManager(texture, textureWidth, textureHeight, new TextureOffset(offsetX, offsetY), new TextureOffset(outlineOffsetX, outlineOffsetY), true, Color.WHITE);
 ```
 
 ## Example
 ### Code base
 ```java
+//I recommend use on client Initialize. However, API have no restrictions on when to register it.
 @Override
 public void onInitializeClient() {
     Identifier texture = new Identifier(MOD_ID, "textures/armor_bar.png")
