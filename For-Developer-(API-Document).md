@@ -1,6 +1,28 @@
 Since the 2.0 update, an API has been created for the Detail Armor Bar.
 This API provides custom armor bars for custom armor.
 
+## Setup dependency
+### Add curseforge repository
+```gradle
+repositories {
+    maven {
+        url "https://cursemaven.com"
+    }
+}
+```
+### Add Detail Armor Bar to dependencies (Forge)
+```gradle
+dependencies {
+    implementation fg.deobf("curse.maven:detailab-506898:3441691")
+}
+```
+### Add Detail Armor Bar to dependencies (Fabric)
+```gradle
+dependencies {
+    modImplementation "curse.maven:detailab-506898:3441691"
+}
+```
+
 ## Usage
 ### Register Custom Armor Bar
 Use `DetailArmorBarAPI.customArmorBarBuilder().armor(...ArmorItem).render([Render Option]).register()` to register your armor.
