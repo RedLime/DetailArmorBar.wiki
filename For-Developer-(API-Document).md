@@ -29,9 +29,17 @@ dependencies {
 
 ## Usage
 ### Register Custom Armor Bar
-Use `DetailArmorBarAPI.customArmorBarBuilder().armor(...ArmorItem).render([Render Option]).register()` to register your armor.
+Use 
+```java
+DetailArmorBarAPI.customArmorBarBuilder().armor(ArmorItem...).render([Render Option]).register()
+```
+to register your armor.
 ### Register Item Bar
-Use `DetailArmorBarAPI.customArmorBarBuilder().item(Item).render([Render Option]).register()` to register your armor.
+Use 
+```java
+DetailArmorBarAPI.customArmorBarBuilder().item(Item).render([Render Option]).register()
+```
+to register your wearable item.
 ### Render Option
 Render options are based on Function.
 
