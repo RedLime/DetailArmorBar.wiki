@@ -13,17 +13,17 @@ repositories {
 ### Add Detail Armor Bar to dependencies (Forge)
 ```gradle
 dependencies {
-    //1.17.1 forge - "curse.maven:detailab-520755:3444496"
-    //1.16.5 forge - "curse.maven:detailab-520755:3444495"
+    //1.17.1 forge - "curse.maven:detailab-520755:3448708"
+    //1.16.5 forge - "curse.maven:detailab-520755:3448706"
     implementation fg.deobf("curse.maven:detailab-520755:3444496")
 }
 ```
 ### Add Detail Armor Bar to dependencies (Fabric)
 ```gradle
 dependencies {
-    //1.17.1 fabric - "curse.maven:detailab-506898:3444492"
-    //1.16.5 fabric - "curse.maven:detailab-506898:3444490"
-    modImplementation "curse.maven:detailab-506898:3444492"
+    //1.17.1 fabric - "curse.maven:detailab-506898:3448707"
+    //1.16.5 fabric - "curse.maven:detailab-506898:3448705"
+    modImplementation "curse.maven:detailab-506898:3448707"
 }
 ```
 
@@ -43,7 +43,13 @@ The texture of the armor bar is `9px x 9px` in size.
 new ArmorBarRenderManager(texture, textureWidth, textureHeight, new TextureOffset(offsetX, offsetY), new TextureOffset(halfOffsetX, halfOffsetY), new TextureOffset(outlineOffsetX, outlineOffsetY), new TextureOffset(halfOutlineOffsetX, halfOutlineOffsetY));
 ```
 ```java
-new ItemBarRenderManager(texture, textureWidth, textureHeight, new TextureOffset(offsetX, offsetY), new TextureOffset(outlineOffsetX, outlineOffsetY), true, Color.WHITE);
+new ArmorBarRenderManager(texture, textureWidth, textureHeight, new TextureOffset(offsetX, offsetY), new TextureOffset(halfOffsetX, halfOffsetY), new TextureOffset(outlineOffsetX, outlineOffsetY), new TextureOffset(halfOutlineOffsetX, halfOutlineOffsetY), new Color());
+```
+```java
+new ItemBarRenderManager(texture, textureWidth, textureHeight, new TextureOffset(offsetX, offsetY), new TextureOffset(outlineOffsetX, outlineOffsetY), true);
+```
+```java
+new ItemBarRenderManager(texture, textureWidth, textureHeight, new TextureOffset(offsetX, offsetY), new TextureOffset(outlineOffsetX, outlineOffsetY), true, new Color());
 ```
 
 ## Example
@@ -52,7 +58,9 @@ new ItemBarRenderManager(texture, textureWidth, textureHeight, new TextureOffset
 //I recommend use on client Initialize. However, API have no restrictions on when to register it.
 @Override
 public void onInitializeClient() {
-    Identifier texture = new Identifier(MOD_ID, "textures/armor_bar.png")
+    // if you are using Forge version
+    // ResourceLocation texture = new ResourceLocation(MOD_ID, "textures/needsyourtexture.png")
+    Identifier texture = new Identifier(MOD_ID, "textures/needsyourtexture.png")
     DetailArmorBarAPI.customItemBarBuilder().item(Items.CREEPER_HEAD)
             .render((ItemStack itemStack) -> new ItemBarRenderManager(texture, 128, 128, new TextureOffset(63, 0), new TextureOffset(72, 0), true, Color.WHITE))
             .register();
