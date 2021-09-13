@@ -13,17 +13,17 @@ repositories {
 ### Add Detail Armor Bar to dependencies (Forge)
 ```gradle
 dependencies {
-    //1.17.1 forge - "curse.maven:detailab-520755:3448708"
-    //1.16.5 forge - "curse.maven:detailab-520755:3448706"
-    implementation fg.deobf("curse.maven:detailab-520755:3444496")
+    //1.17.1 forge - "curse.maven:detailab-520755:3458349"
+    //1.16.5 forge - "curse.maven:detailab-520755:3458348"
+    implementation fg.deobf("curse.maven:detailab-520755:3458349")
 }
 ```
 ### Add Detail Armor Bar to dependencies (Fabric)
 ```gradle
 dependencies {
-    //1.17.1 fabric - "curse.maven:detailab-506898:3448707"
-    //1.16.5 fabric - "curse.maven:detailab-506898:3448705"
-    modImplementation "curse.maven:detailab-506898:3448707"
+    //1.17.1 fabric - "curse.maven:detailab-506898:3458345"
+    //1.16.5 fabric - "curse.maven:detailab-506898:3458344"
+    modImplementation "curse.maven:detailab-506898:3458345"
 }
 ```
 
